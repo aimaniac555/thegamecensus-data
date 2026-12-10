@@ -44,7 +44,9 @@ released, or fewer than 8 weeks of weekly review history have been collected for
 the top-100 chart. Most `unknown` games are the second kind. `cooling` means the recent weekly
 review rate fell by more than 40% against the weeks before when it was 25 or more a week, or by more
 than 50% when it was between 3 and 25, and needs at least 4 earlier complete weeks to compare with.
-The full rules are in the repository README; the site's own pages are
+Steam supplies review history in weekly buckets for newer games and monthly buckets for older
+ones; the rules apply to each bucket as supplied, so for most older games a "week" here is one
+monthly bucket. The full rules are in the repository README; the site's own pages are
 https://thegamecensus.com/health (five tiers, not `unknown`) and https://thegamecensus.com/methodology.
 
 ## Read before use

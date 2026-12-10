@@ -94,7 +94,9 @@ Columns: `app_id`, `slug`, `tier`, `current_players` (in-game players at the las
 empty when no sample from the preceding 2 hours existed, which is most rows).
 
 Tiers, from the rules the site applies (recent rate = average new reviews a week over the latest
-complete weeks, up to 8; prior rate = the up to 8 complete weeks before those):
+complete weeks, up to 8; prior rate = the up to 8 complete weeks before those). Steam supplies review history in weekly buckets for newer
+games and monthly buckets for older ones; the rules apply to each bucket as supplied, so for most
+older games a "week" here is one monthly bucket:
 
 - `thriving`: in the latest snapshot of Steam's top 100 most-played.
 - `healthy`: recent rate of 25 or more reviews a week, and not `cooling`.

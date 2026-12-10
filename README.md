@@ -209,6 +209,12 @@ latest complete weeks of the census's weekly review history, up to 8 of them (th
 partial week is left out). The prior rate is the average over the up to 8 complete weeks before those, and is used only
 when at least 4 such weeks exist.
 
+**Weekly or monthly buckets.** Steam supplies review history in weekly buckets for newer games and
+monthly buckets for older ones, and the census applies the rules below to each bucket as supplied.
+For an older game, a "week" in these rules is therefore one monthly bucket (so "25 or more reviews per
+week" means 25 or more in that month's bucket). In the census's data on 2026-12-10, most tiered games
+(about 83% of those with at least 3 buckets) had monthly buckets.
+
 | Tier | Rule |
 |---|---|
 | `unknown` | No verdict could be computed. Either the game is marked as not yet released (shown on the site as "Unreleased"), or fewer than 8 weeks of weekly review history have been collected for it and it is not on the top-100 chart (shown on the site as "Insufficient data"). The CSV files carry only the tier, not the label, so the two cases cannot be told apart in them. |
