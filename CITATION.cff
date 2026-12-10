@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "The Game Census Open Data"
+authors:
+  - name: "The Game Census"
+    website: "https://thegamecensus.com"
+    email: "hello@thegamecensus.com"
+url: "https://thegamecensus.com/data"
+repository-code: "https://github.com/aimaniac555/thegamecensus-data"
+license: "CC-BY-4.0"
+date-released: "2026-12-10"
+version: "2026-12-10"
+keywords:
+  - steam
+  - video-games
+  - player-counts
+  - concurrent-players
+  - game-reviews
+  - game-health
+  - open-data
+abstract: >-
+  Four open CSV files published by The Game Census (thegamecensus.com), which is published by
+  Vincony AI Ltd, a company registered in England and Wales (company number 17047337). The files
+  are: one maximum concurrent-player sample per game per UTC day, from 2026-08-06, for the 2,000
+  games with the highest player count when the file was built (for many games this is a single
+  point sample, not a measured daily peak); an index of about 87,000 Steam games (a subset of the games the site
+  tracks) with review totals and census health tiers; the health tier of each game; and more than
+  600 unit-sales figures
+  as cited on Wikidata, set against Steam review counts at about the date of each figure. The data
+  is the census's own recurring observations of Steam games plus facts Steam publishes publicly.
+  The sales-calibration file also carries Wikidata unit figures with the reference URLs Wikidata
+  cites (third-party pages, not Wikidata pages), and a pc_only flag derived from IGDB platform
+  data. The files are built from separate caches, so they can disagree slightly with each other,
+  and a health tier can be many hours old. Released as dated snapshots of the live site; counts
+  are as of the snapshot. Not affiliated with Valve or any storefront and not official Valve data.
+  The site asks for citation as "The Game Census (thegamecensus.com)". Methodology:
+  https://thegamecensus.com/methodology
+# doi: to be added on first Zenodo release

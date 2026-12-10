@@ -1,0 +1,39 @@
+{
+  "upload_type": "dataset",
+  "title": "The Game Census Open Data",
+  "creators": [
+    {
+      "name": "The Game Census"
+    }
+  ],
+  "description": "<p>Open data published by <a href=\"https://thegamecensus.com\">The Game Census</a>, which records player counts and Steam review totals for games on Steam. The census is published by Vincony AI Ltd, a company registered in England and Wales (company number 17047337).</p><p>Four CSV files: one maximum concurrent-player sample per game per UTC day, from 2026-08-06, for the 2,000 games with the highest player count when the file was built (for many games this is a single point sample, not a measured daily peak; a per-game samples count is available from the live API); an index of about 87,000 games with Steam review totals and census health tiers; the health tier of each game, which can be many hours old when the file is built; and more than 600 unit-sales figures as cited on Wikidata, set against Steam review counts at about the date of each figure. Counts are as of the snapshot.</p><p>Sources: the data is the census's own recurring observations of Steam games plus facts Steam publishes publicly. The sales-calibration file also carries Wikidata unit figures together with the reference URLs that Wikidata cites (third-party pages, not Wikidata pages), and a pc_only flag derived from IGDB platform data (no IGDB field itself is included).</p><p>Limits: this record is a dated snapshot of files that the live site rebuilds from its database, so it is not real-time and not complete. The four files are built from separate caches, so they can disagree slightly with each other; join them on app_id with that caveat. It is NOT affiliated with Valve and is not official Valve data. Methodology: https://thegamecensus.com/methodology. Licensed CC BY 4.0; please cite as &quot;The Game Census (thegamecensus.com)&quot;.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "steam",
+    "video-games",
+    "player-counts",
+    "concurrent-players",
+    "game-reviews",
+    "game-health",
+    "dataset"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://thegamecensus.com/data",
+      "relation": "isSupplementTo",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://github.com/aimaniac555/thegamecensus-data",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://thegamecensus.com/methodology",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ],
+  "version": "2026-12-10"
+}

@@ -1,0 +1,202 @@
+{
+  "title": "The Game Census Open Data",
+  "subtitle": "Steam player counts, review totals and health tiers from The Game Census",
+  "description": "# The Game Census Open Data\n\nThe Game Census (https://thegamecensus.com) records player counts and Steam review totals for games\non Steam, and turns them into a health tier for each game. This dataset holds dated snapshots of\nthe four open CSV files the site publishes at https://thegamecensus.com/data. The census is\npublished by Vincony AI Ltd, a company registered in England and Wales (company number 17047337).\n\n**The Game Census is not affiliated with Valve or with any storefront.** This is not official Valve\ndata.\n\n## Licence\n\nLicensed **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/legalcode). The site asks for\ncitation as:\n\n> The Game Census (thegamecensus.com)\n\nThe unit-sales figures in `sales-calibration.csv` are recorded on Wikidata; the pages they cite\nremain the work of their publishers and are linked, not relicensed.\n\n## What's in this dataset\n\n- **`ccu-daily-top2000.csv`**: one `max_players` value per game per UTC day (`app_id`, `date`,\n  `max_players`) for the 2,000 games with the highest player count when the file was built.\n  `max_players` is the highest census sample of that day, which for many games is a single point\n  sample, not a measured daily peak. Dates run from 2026-08-06, when player-count sampling began.\n  About 237,000 rows in the 2026-12-10 snapshot.\n- **`games-index.csv`**: games that have a public page on the census site, with name, release date,\n  free-to-play flag, Steam review totals and health tier. About 86,800 rows.\n- **`health-tiers.csv`**: the health tier of each game, with the in-game player count at the last\n  tier computation (empty for most rows). About 86,700 rows.\n- **`sales-calibration.csv`**: 626 unit-sales figures (2026-12-10 snapshot) as cited on Wikidata,\n  set against Steam review counts at about the date of each figure. PC-only and all-platform games\n  are in one file and are never pooled.\n\n## Health tiers\n\n`thriving` is in Steam's top 100 most-played. `healthy` is 25+ new reviews a week and holding pace.\n`cooling` is review velocity that fell from its own recent pace (thresholds below). `quiet` is low but present\nreview velocity, or players seen in the last 7 days without new reviews. `dormant` is no new reviews\nin the weeks used for the recent rate (up to 8 complete weeks) and no player-count sample above zero\nin the last 7 days. `unknown` means no verdict could be computed: the game is marked as not yet\nreleased, or fewer than 8 weeks of weekly review history have been collected for it and it is not on\nthe top-100 chart. Most `unknown` games are the second kind. `cooling` means the recent weekly\nreview rate fell by more than 40% against the weeks before when it was 25 or more a week, or by more\nthan 50% when it was between 3 and 25, and needs at least 4 earlier complete weeks to compare with.\nThe full rules are in the repository README; the site's own pages are\nhttps://thegamecensus.com/health (five tiers, not `unknown`) and https://thegamecensus.com/methodology.\n\n## Read before use\n\n- **Not complete.** The files list games that have a public page on the census site, a subset of the\n  catalog the census tracks.\n- **Not real-time.** Each file on the live site can be up to a day behind the site's database. A\n  snapshot here is older again. This version is the 2026-12-10 snapshot. Counts in this\n  description are as of the snapshot; `data/manifest.json` in the GitHub repository lists the\n  row counts and hashes.\n- **Top 2,000 is chosen at build time.** `ccu-daily-top2000.csv` is the history of games that are\n  popular when the file is built, not of who was top on each past day.\n- **`max_players` is the highest census sample of the day**, not Steam's own daily peak. A game\n  can have one sample or dozens on a given day, and many days rest on a single point sample.\n  There is no sample-count column; the live API's `/v1/ccu/{app_id}` returns a `samples` count per\n  day, which you can use to judge a day's value.\n- **Per-game coverage has late starts and gaps.** Many games' first row is later than 2026-08-06\n  although the game was released earlier, and some games have gaps in their dates.\n- **Tiers can be many hours old.** The background job that computes tiers handles at most 6,000\n  games per run, against a pool of about 86,700, in rolling hourly batches, so a full pass takes\n  about 15 hours and a tier (even `thriving`) can be about 15 hours or more behind when the file is\n  built.\n- **The four files are built from separate caches**, so they can disagree slightly: a game can have\n  a tier in one file and none in another, and tiers can differ. Join on `app_id` with that in mind.\n- **Empty means no value held, not zero.** For example `current_players` is empty for most rows.\n- **The sales-calibration games are not a random sample.** They are the games for which Wikidata\n  lists a unit figure. Each figure is only as reliable as the page it cites (`ref_url` is that\n  third-party page, often a developer or publisher announcement, not a Wikidata page). Reported\n  figures usually cover all platforms, while `reviews` counts Steam reviews only.\n- **`reviews` is at about the figure date, not exactly at it.** Snapshot rows can be up to 14 days\n  earlier than `units_sold_at`. Most rows (about 94% in the 2026-12-10 snapshot) come from the weekly\n  histogram rescaled to the current Steam total, which corrects the level but not the timing; older\n  history is stored as monthly roll-ups, and ratios for young games from the histogram are\n  understated.\n- **`pc_only` is derived from IGDB platform data.** It is `true` only when the IGDB platform list is\n  not empty and every entry is PC (Microsoft Windows), Mac or Linux; it is `false` for any other\n  platform, an unnamed platform, or an empty or missing list. It is a cohort label; no IGDB field is\n  included, and it does not say what the Wikidata figure counts.\n\nFull column dictionary: the repository README at\nhttps://github.com/aimaniac555/thegamecensus-data and https://thegamecensus.com/data. Methodology:\nhttps://thegamecensus.com/methodology and https://thegamecensus.com/methodology/sales-calibration.\n\n## Corrections\n\nEmail hello@thegamecensus.com with the `app_id` and the file and column in question.\n\n## Full data hub\n\nhttps://thegamecensus.com/data also describes a free read-only JSON API\n(https://thegamecensus.com/v1/openapi.json). A fair-use rate limit applies: more than 20 requests in\n10 seconds from one IP address returns HTTP 429.\n",
+  "id": "aimaniac555/the-game-census-open-data",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "video-games",
+    "steam",
+    "gaming",
+    "time-series",
+    "tabular"
+  ],
+  "resources": [
+    {
+      "path": "ccu-daily-top2000.csv",
+      "description": "One max_players value per game per UTC day (the highest census sample that day, often a single point sample rather than a measured daily peak) for the 2,000 games with the highest player count when the file was built. Dates run from 2026-08-06. Per-game coverage has late starts and gaps. About 237,000 rows in the 2026-12-10 snapshot. Licence: CC BY 4.0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "app_id",
+            "description": "Steam application id",
+            "type": "integer"
+          },
+          {
+            "name": "date",
+            "description": "UTC calendar day, YYYY-MM-DD",
+            "type": "date"
+          },
+          {
+            "name": "max_players",
+            "description": "Highest concurrent-player sample the census recorded for that game on that day; for many games a single point sample",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "path": "games-index.csv",
+      "description": "Index of games that have a public page on the census site: name, release date, free-to-play flag, Steam review totals at the last census snapshot, and census health tier. About 86,800 rows in the 2026-12-10 snapshot. Licence: CC BY 4.0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "app_id",
+            "description": "Steam application id",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "description": "Game name as listed on Steam",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "description": "Page slug: https://thegamecensus.com/game/{slug}",
+            "type": "string"
+          },
+          {
+            "name": "release_date",
+            "description": "Steam release date, YYYY-MM-DD; empty when Steam gives none",
+            "type": "date"
+          },
+          {
+            "name": "is_free",
+            "description": "true when Steam lists the game as free to play",
+            "type": "boolean"
+          },
+          {
+            "name": "total_positive",
+            "description": "Positive Steam reviews at the last census snapshot",
+            "type": "integer"
+          },
+          {
+            "name": "total_negative",
+            "description": "Negative Steam reviews at the last census snapshot",
+            "type": "integer"
+          },
+          {
+            "name": "health_tier",
+            "description": "Census health tier: thriving, healthy, cooling, quiet, dormant or unknown; empty when not yet computed",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "health-tiers.csv",
+      "description": "The census health tier of every game in games-index.csv that has one (computed in rotation, so a tier can be many hours old), with the in-game player count at the last tier computation (empty for most rows). About 86,700 rows in the 2026-12-10 snapshot. Built from a separate cache from games-index.csv, so the two can differ slightly. Licence: CC BY 4.0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "app_id",
+            "description": "Steam application id",
+            "type": "integer"
+          },
+          {
+            "name": "slug",
+            "description": "Page slug",
+            "type": "string"
+          },
+          {
+            "name": "tier",
+            "description": "Census health tier: thriving, healthy, cooling, quiet, dormant or unknown",
+            "type": "string"
+          },
+          {
+            "name": "current_players",
+            "description": "In-game players at the last tier computation; empty when no player-count sample from the preceding 2 hours existed",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "path": "sales-calibration.csv",
+      "description": "Unit-sales figures as cited on Wikidata set against Steam review counts at about the date of each figure, for PC-only and all-platform games (kept apart, never pooled). 626 rows in the 2026-12-10 snapshot. Not a random sample of Steam games. Licence: CC BY 4.0.",
+      "schema": {
+        "fields": [
+          {
+            "name": "app_id",
+            "description": "Steam application id",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "description": "Game name as listed on Steam",
+            "type": "string"
+          },
+          {
+            "name": "slug",
+            "description": "Game slug; empty when the census has no public page for the game",
+            "type": "string"
+          },
+          {
+            "name": "release_date",
+            "description": "Steam release date, YYYY-MM-DD",
+            "type": "date"
+          },
+          {
+            "name": "era",
+            "description": "Release-era bucket: 2020+, 2014-19 or pre-2014",
+            "type": "string"
+          },
+          {
+            "name": "pc_only",
+            "description": "true for the PC-only cohort (IGDB platform list not empty and every platform is PC, Mac or Linux); false otherwise (any other platform, an unnamed platform, or an empty or missing list)",
+            "type": "boolean"
+          },
+          {
+            "name": "units",
+            "description": "Unit-sales figure as cited on Wikidata (units sold)",
+            "type": "integer"
+          },
+          {
+            "name": "units_sold_at",
+            "description": "Date the unit figure is stated for, YYYY-MM-DD",
+            "type": "date"
+          },
+          {
+            "name": "ref_url",
+            "description": "The third-party page that Wikidata cites as the reference for the unit figure (not a Wikidata page)",
+            "type": "string"
+          },
+          {
+            "name": "reviews",
+            "description": "Steam reviews (positive plus negative) at about units_sold_at (snapshot rows can be up to 14 days earlier); rescaled and rounded for histogram rows",
+            "type": "integer"
+          },
+          {
+            "name": "review_source",
+            "description": "snapshot, histogram (weekly histogram, rescaled) or current (current total, approximate)",
+            "type": "string"
+          },
+          {
+            "name": "snap_date",
+            "description": "Date of the snapshot used (up to 14 days before units_sold_at); empty unless review_source is snapshot",
+            "type": "date"
+          },
+          {
+            "name": "rescale_factor",
+            "description": "Factor applied to the histogram count, 4 decimals; empty unless review_source is histogram",
+            "type": "number"
+          },
+          {
+            "name": "ratio",
+            "description": "units divided by reviews, 4 decimals",
+            "type": "number"
+          },
+          {
+            "name": "position",
+            "description": "Where ratio falls against the estimator's multiplier range for the era: below, within or above",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}
