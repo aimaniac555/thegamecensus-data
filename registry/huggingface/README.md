@@ -115,15 +115,15 @@ of history to be used.
   sample above zero in the last 7 days, and no rise in Steam's review total in the census's review
   snapshots since the fetch.
 - `unknown`: no verdict could be computed. Either the game is marked as not yet released, or it is
-  not on the top-100 chart and has no review history or fewer than 8 complete weeks between its first
-  review bucket and the fetch date. Most `unknown` games are the second kind. The site's /health page
+  not on the top-100 chart and either has no review history or has fewer than 8 complete weeks
+  between its first review bucket and the fetch date. Most `unknown` games are the second kind. The site's /health page
   describes the other five tiers only.
 
 These rules took effect on 2026-12-10; the 2026-12-12 tier counts are not comparable with those of
 earlier snapshots, which were computed under a rule that treated every bucket as a week.
 
 Tiers are not recomputed for every game every hour: the job handles at most 6,000 games per run,
-against a pool of about 86,900, in rolling hourly batches, so a full pass takes about 15 hours and a
+against a pool of about 87,900, in rolling hourly batches, so a full pass takes about 15 hours and a
 tier (even `thriving`) can be about 15 hours or more behind when the file is built. See https://thegamecensus.com/health. The full rules are in the repository
 README.
 

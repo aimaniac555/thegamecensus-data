@@ -42,8 +42,8 @@ reviews in the partial bucket the history was fetched in, or a rise in Steam's r
 the fetch. `dormant` is no new reviews in the recent window or the partial bucket,
 no player-count sample above zero in the last 7 days, and no rise in Steam's review total since the
 fetch. `unknown` means no verdict could be computed: the game is marked as not yet released, or it
-is not on the top-100 chart and has no review history or fewer than 8 complete weeks between its
-first review bucket and the fetch date. Most `unknown` games are the second kind. `cooling` means
+is not on the top-100 chart and either has no review history or has fewer than 8 complete weeks
+between its first review bucket and the fetch date. Most `unknown` games are the second kind. `cooling` means
 the recent review rate fell by more than 40% against the window before it when it was 25 or more a
 week, or by more than 50% when it was between 3 and 25, and needs a prior window with at least 4
 weeks' worth of history. Each game is judged as of the date its review history was last fetched.
@@ -72,7 +72,7 @@ https://thegamecensus.com/health (five tiers, not `unknown`) and https://thegame
 - **Per-game coverage has late starts and gaps.** Many games' first row is later than 2026-08-06
   although the game was released earlier, and some games have gaps in their dates.
 - **Tiers can be many hours old.** The background job that computes tiers handles at most 6,000
-  games per run, against a pool of about 86,900, in rolling hourly batches, so a full pass takes
+  games per run, against a pool of about 87,900, in rolling hourly batches, so a full pass takes
   about 15 hours and a tier (even `thriving`) can be about 15 hours or more behind when the file is
   built.
 - **The four files are built from separate caches**, so they can disagree slightly: a game can have

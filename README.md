@@ -184,12 +184,12 @@ computed by a separate background job, described in the first caveat.
 **Caveats.**
 
 - Tiers are not recomputed for every game every hour. The background job that computes them handles
-  at most 6,000 games per run and works through a pool of roughly 86,900 games in rotation, so one
+  at most 6,000 games per run and works through a pool of roughly 87,900 games in rotation, so one
   full pass takes about 15 runs. If the job runs hourly, that is about 15 hours. A game's tier,
   including `thriving`, can therefore be around 15 hours old or more when the file is built, on top
   of the file's own cache of up to 24 hours. The `/v1/game/{app_id}` API call returns the time a
-  tier was computed as `health.computed_at`. The site's /health page says tiers are "recomputed
-  hourly"; that should not be read as every game's tier being recomputed every hour.
+  tier was computed as `health.computed_at`. The site's /health page states the same schedule:
+  rolling batches of 6,000 games, one batch an hour, a full pass of about 15 hours.
 - The files are cached separately. `games-index.csv` and `health-tiers.csv` downloaded together can
   be built at different times, so tiers can differ between them (in the 2026-12-12 snapshot the
   `dormant` count was 27,682 in one and 27,680 in the other, and 24 games had different tiers). See "Joining the files" below.
@@ -219,14 +219,14 @@ census works out from a game's stored buckets which kind of series it holds, and
 applied to that series: a game with monthly buckets is judged on its last 2 complete months, not on
 8 monthly buckets, and its monthly counts are converted to a per-week rate before any threshold
 below is applied, so "25 or more reviews per week" means the same for both kinds of series. In the
-census's data on 2026-12-10, most tiered games (about 83%) had monthly buckets; that count was
-taken from the census's database and cannot be recomputed from these files. Versions of this
+census's data on 2026-12-10, most tiered games had monthly buckets; that was counted from the
+census's database and cannot be recomputed from these files. Versions of this
 documentation dated 2026-12-10 or earlier described a different rule that treated every bucket as
 a week; the tier counts in this repository's 2026-12-10 snapshot were computed under that rule.
 
 | Tier | Rule |
 |---|---|
-| `unknown` | No verdict could be computed. Either the game is marked as not yet released (shown on the site as "Unreleased"), or the game is not on the top-100 chart and has no review history, or has fewer than 8 complete weeks between its first review bucket and the fetch date (shown on the site as "Insufficient data"). The CSV files carry only the tier, not the label, so the two cases cannot be told apart in them. |
+| `unknown` | No verdict could be computed. Either the game is marked as not yet released (shown on the site as "Unreleased"), or the game is not on the top-100 chart and either has no review history or has fewer than 8 complete weeks between its first review bucket and the fetch date (shown on the site as "Insufficient data"). The CSV files carry only the tier, not the label, so the two cases cannot be told apart in them. |
 | `thriving` | In the latest snapshot of Steam's top 100 most-played games. |
 | `dormant` | Zero new reviews in the recent window and in the partial bucket after it, no player-count sample above zero in the last 7 days, and no rise in Steam's review total in the census's review snapshots taken since the history was fetched. A game with no sample in that window, or only zero samples, has no players seen. A game with zero reviews in the recent window that fails any of the other conditions is `quiet` instead. |
 | `healthy` | Recent rate of 25 or more reviews per week, and not `cooling`. |
