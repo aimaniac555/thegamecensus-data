@@ -48,16 +48,16 @@ data.
 
 ## Dataset summary
 
-Counts below are as of the 2026-12-10 snapshot and are there to show scale. They move daily. The
+Counts below are as of the 2026-12-12 snapshot and are there to show scale. They move daily. The
 repository's `data/manifest.json` (https://github.com/aimaniac555/thegamecensus-data) lists the row
 counts and hashes for each snapshot.
 
 | Config (file) | Rows | One row is |
 |---|---|---|
-| `ccu-daily-top2000` (`ccu-daily-top2000.csv`) | 237,246 | one game on one UTC day, 2026-08-06 to 2026-12-10 |
-| `games-index` (`games-index.csv`) | 86,827 | one game that has a public page on the census site |
-| `health-tiers` (`health-tiers.csv`) | 86,723 | one game with a computed health tier |
-| `sales-calibration` (`sales-calibration.csv`) | 626 | one game with a unit figure cited on Wikidata |
+| `ccu-daily-top2000` (`ccu-daily-top2000.csv`) | 239,551 | one game on one UTC day, 2026-08-06 to 2026-12-11 |
+| `games-index` (`games-index.csv`) | 86,912 | one game that has a public page on the census site |
+| `health-tiers` (`health-tiers.csv`) | 86,900 | one game with a computed health tier |
+| `sales-calibration` (`sales-calibration.csv`) | 635 | one game with a unit figure cited on Wikidata |
 
 All four files are UTF-8 CSV with a header row. An empty field means no value is held, not zero.
 
@@ -93,26 +93,37 @@ The health tier of every game in `games-index` that has one.
 Columns: `app_id`, `slug`, `tier`, `current_players` (in-game players at the last tier computation;
 empty when no sample from the preceding 2 hours existed, which is most rows).
 
-Tiers, from the rules the site applies (recent rate = average new reviews a week over the latest
-complete weeks, up to 8; prior rate = the up to 8 complete weeks before those). Steam supplies review history in weekly buckets for newer
-games and monthly buckets for older ones; the rules apply to each bucket as supplied, so for most
-older games a "week" here is one monthly bucket:
+Tiers, from the rules the site applies. Each game is judged as of the date its review history was
+last fetched; the bucket containing that date is partial and left out, and buckets Steam omits count
+as zero. Steam supplies review history in weekly buckets while a game's reviews span about two years
+or less, and in monthly buckets after that. The recent window is the last 8 complete weeks (weekly
+series) or the last 2 complete months (monthly series) before the fetch date; the prior window is the
+same length immediately before it. Every rate is converted to reviews per week, so the thresholds
+below mean the same for both kinds of series, and the prior window must hold at least 4 weeks' worth
+of history to be used.
 
 - `thriving`: in the latest snapshot of Steam's top 100 most-played.
 - `healthy`: recent rate of 25 or more reviews a week, and not `cooling`.
 - `cooling`: the recent rate fell against the prior rate by more than 40% (when the recent rate is
-  25 or more a week) or by more than 50% (when it is between 3 and 25). Needs at least 4 prior
-  complete weeks.
-- `quiet`: low but present review velocity, or no new reviews but a player-count sample above zero
-  in the last 7 days.
-- `dormant`: no new reviews in those weeks and no player-count sample above zero in the last 7 days.
-- `unknown`: no verdict could be computed. Either the game is marked as not yet released, or fewer
-  than 8 weeks of weekly review history have been collected for it and it is not on the top-100
-  chart. Most `unknown` games are the second kind. The site's /health page describes the other five
-  tiers only.
+  25 or more a week) or by more than 50% (when it is between 3 and 25). Needs a prior window with at
+  least 4 weeks' worth of history.
+- `quiet`: low but present review velocity (the site's game pages call the 3 to 25 a week band
+  "Quietly active"; both are `quiet` here), or no new reviews in the recent window but at least one
+  of: reviews in the partial bucket, a player-count sample above zero in the last 7 days, or a rise in
+  Steam's review total since the fetch.
+- `dormant`: no new reviews in the recent window or the partial bucket after it, no player-count
+  sample above zero in the last 7 days, and no rise in Steam's review total in the census's review
+  snapshots since the fetch.
+- `unknown`: no verdict could be computed. Either the game is marked as not yet released, or it is
+  not on the top-100 chart and has no review history or fewer than 8 complete weeks between its first
+  review bucket and the fetch date. Most `unknown` games are the second kind. The site's /health page
+  describes the other five tiers only.
+
+These rules took effect on 2026-12-10; the 2026-12-12 tier counts are not comparable with those of
+earlier snapshots, which were computed under a rule that treated every bucket as a week.
 
 Tiers are not recomputed for every game every hour: the job handles at most 6,000 games per run,
-against a pool of about 86,700, in rolling hourly batches, so a full pass takes about 15 hours and a
+against a pool of about 86,900, in rolling hourly batches, so a full pass takes about 15 hours and a
 tier (even `thriving`) can be about 15 hours or more behind when the file is built. See https://thegamecensus.com/health. The full rules are in the repository
 README.
 
@@ -133,10 +144,11 @@ estimator's multiplier range for the era).
 empty or missing list. It describes the IGDB platform list, not what the Wikidata figure counts.
 
 `reviews` is the count at about the figure date. Snapshot rows can be up to 14 days earlier than
-`units_sold_at` (`snap_date` shows which day). Most rows (about 94% in the 2026-12-10 snapshot) come
-from the weekly histogram rescaled to the current Steam total, which corrects the level of the count
-but not its timing; older history is stored as monthly roll-ups, and ratios for young games from the
-histogram are understated.
+`units_sold_at` (`snap_date` shows which day). Most rows (about 94% in the 2026-12-12 snapshot) come
+from the review-history histogram rescaled to the current Steam total, which corrects the level of
+the count but not its timing. Histogram buckets are weekly or monthly and the bucket containing the
+date is counted whole, so the count can overshoot the date by up to a month of reviews for a monthly
+series (up to a week for a weekly one); ratios for young games from the histogram are understated.
 
 These games are not a random sample of Steam games. They are the games for which Wikidata lists a
 unit figure. Each figure is only as reliable as the page it cites; many of those pages are developer
@@ -182,7 +194,7 @@ DOI: to be added on first Zenodo release.
   year = {2026},
   publisher = {Vincony AI Ltd},
   url = {https://thegamecensus.com/data},
-  note = {Snapshot 2026-12-10}
+  note = {Snapshot 2026-12-12}
 }
 ```
 
