@@ -2,31 +2,31 @@
   "files": [
     {
       "file": "ccu-daily-top2000.csv",
-      "bytes": 5346990,
-      "rows": 237246,
-      "sha256": "1dc3646a7315ca1544fe1b066d015d8d892e6b317b9fd1a612bd97530173b0eb",
-      "fetched_at": "2026-12-10T14:17:08Z"
+      "bytes": 5399494,
+      "rows": 239551,
+      "sha256": "b649e02278d85d6ff9a7d2eae59f5218aaf792b30969f037646c1a4416dc85e7",
+      "fetched_at": "2026-12-12T10:12:02Z"
     },
     {
       "file": "games-index.csv",
-      "bytes": 7131195,
-      "rows": 86827,
-      "sha256": "3b5304a72cd51413153e52ef42f75a85122da9da58e81a2ec7b80e5f250537ff",
-      "fetched_at": "2026-12-10T14:17:18Z"
+      "bytes": 7170731,
+      "rows": 86912,
+      "sha256": "c5c6ac77508965aeb6a95aae4fce5c306fab4508cca5a95b2b851069eebb680e",
+      "fetched_at": "2026-12-12T10:12:07Z"
     },
     {
       "file": "health-tiers.csv",
-      "bytes": 3534411,
-      "rows": 86723,
-      "sha256": "7849f30382c7877701f504c12485c1b34026fd585a408da0231184b0236d818e",
-      "fetched_at": "2026-12-10T14:17:24Z"
+      "bytes": 3574616,
+      "rows": 86900,
+      "sha256": "ee6ddd7cb6ef7e1800b6d5cdecd5f746b82777bdb2b3f3d39120723929ce7c9d",
+      "fetched_at": "2026-12-12T10:12:10Z"
     },
     {
       "file": "sales-calibration.csv",
-      "bytes": 141389,
-      "rows": 626,
-      "sha256": "8255f5c8e9f859a43093a4b41c0e7ee1e8a3a88a4187bf41df2c093d66030c10",
-      "fetched_at": "2026-12-10T14:17:28Z"
+      "bytes": 143382,
+      "rows": 635,
+      "sha256": "2bf2c484d88fd445ac7ab4fc530c271c99b0edc84dc2ae2614e92211053b7bed",
+      "fetched_at": "2026-12-12T10:12:12Z"
     }
   ]
 }
